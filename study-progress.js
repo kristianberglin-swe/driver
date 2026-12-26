@@ -15,7 +15,8 @@ function record(from,to){
 }
 const shown=id=>!!q(id)&&!q(id).hidden;
 const inside=(id,sel)=>shown(id)&&!!q(id).querySelector(sel);
-function eligible(){return !document.hidden&&document.hasFocus()&&(shown('learn')||shown('roundabout')||shown('crossings')||shown('hazards')||inside('reader','.re-article')||inside('quiz','.answers,.match-board,.match-grid,.match-layout')||inside('theory','.th-question,.th-result-card'))}
+const playing=()=>shown('films')&&!!window.driverFilmPlaying?.();
+function eligible(){return !document.hidden&&document.hasFocus()&&((shown('films')&&(playing()||!!window.driverFilmQuizActive?.()))||shown('learn')||shown('roundabout')||shown('crossings')||shown('hazards')||inside('reader','.re-article')||inside('quiz','.answers,.match-board,.match-grid,.match-layout')||inside('theory','.th-question,.th-result-card'))}
 function settle(now=Date.now()){
  if(running&&now>=last&&now-last<=TICK*2)record(last,Math.min(now,lastInput+IDLE));
  last=now;running=eligible()&&now<lastInput+IDLE;
@@ -38,10 +39,11 @@ function render(){
  const metric=(label,value,extra='')=>'<div class="study-metric"><span>'+label+'</span><strong>'+value+'</strong>'+(extra?'<small>'+extra+'</small>':'')+'</div>';
  const past=Object.keys(data).filter(k=>k<=s.today).sort().reverse();
  const bars=days.map(d=>{const k=dayKey(d),ms=data[k]||0,h=ms?Math.max(3,ms/max*100):0;return '<div class="study-day '+(k===s.today?'today':'')+'" aria-label="'+dateLabel(d)+': '+time(ms).replace('&lt;','under ')+'"><b>'+time(ms)+'</b><div class="study-track"><i style="height:'+h+'%" class="'+(ms>=GOAL?'goal-hit':'')+'"></i></div><span>'+weekDay(d)+'</span><small>'+d.getDate()+'/'+(d.getMonth()+1)+'</small></div>'}).join('');
- host.innerHTML='<div class="study-top"><h3>Min träning</h3><span class="study-record">Rekord: '+s.longest+' dagar i följd</span></div><div class="study-metrics">'+metric('Övat idag',time(s.todayMs))+metric('Träningsdagar',s.dates.length)+metric('Dagar i sträck',s.current,s.current?'Håll igång!':'')+metric('Total övningstid',time(s.total))+'</div><div class="study-goal"><div><b>Dagens mål</b><span>'+Math.min(100,Math.floor(s.todayMs/GOAL*100))+'% · 15 min</span></div><div class="study-goal-bar"><i style="width:'+Math.min(100,s.todayMs/GOAL*100)+'%"></i></div></div><div class="study-chart-head"><h4>Senaste 7 dagarna</h4><b>'+time(week)+' totalt</b></div><div class="study-days" role="group" aria-label="Övningstid per dag">'+bars+'</div><details class="study-history" '+(opened?'open':'')+'><summary>All träningshistorik <span>'+past.length+' dagar med tid</span></summary>'+(past.length?'<div class="study-history-list">'+past.map(k=>'<div><span>'+dateFrom(k).toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</span><b>'+time(data[k])+'</b></div>').join('')+'</div>':'<p>Ingen övningstid registrerad ännu.</p>')+'</details><p class="study-explain">Tid räknas vid aktiv träning, inte på startsidan eller i bakgrunden. Efter två minuter utan aktivitet pausas mätningen. Minst en minut räknas som en träningsdag.</p>';
+ host.innerHTML='<div class="study-top"><h3>Min träning</h3><span class="study-record">Rekord: '+s.longest+' dagar i följd</span></div><div class="study-metrics">'+metric('Övat idag',time(s.todayMs))+metric('Träningsdagar',s.dates.length)+metric('Dagar i sträck',s.current,s.current?'Håll igång!':'')+metric('Total övningstid',time(s.total))+'</div><div class="study-goal"><div><b>Dagens mål</b><span>'+Math.min(100,Math.floor(s.todayMs/GOAL*100))+'% · 15 min</span></div><div class="study-goal-bar"><i style="width:'+Math.min(100,s.todayMs/GOAL*100)+'%"></i></div></div><div class="study-chart-head"><h4>Senaste 7 dagarna</h4><b>'+time(week)+' totalt</b></div><div class="study-days" role="group" aria-label="Övningstid per dag">'+bars+'</div><details class="study-history" '+(opened?'open':'')+'><summary>All träningshistorik <span>'+past.length+' dagar med tid</span></summary>'+(past.length?'<div class="study-history-list">'+past.map(k=>'<div><span>'+dateFrom(k).toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</span><b>'+time(data[k])+'</b></div>').join('')+'</div>':'<p>Ingen övningstid registrerad ännu.</p>')+'</details><p class="study-explain">Tid räknas vid aktiv träning och filmvisning, inte på startsidan eller i bakgrunden. Efter två minuter utan aktivitet pausas mätningen. Minst en minut räknas som en träningsdag.</p>';
 }
 window.driverStudyRender=()=>{settle();render()};
-const check=()=>{settle();if(shown('dashboard')&&q('study-overview')?.dataset.date!==dayKey(new Date())){const host=q('study-overview');if(host){host.dataset.date=dayKey(new Date());render()}}};
+window.driverStudyFilmChange=()=>{settle();lastInput=Date.now();running=eligible()};
+const check=()=>{if(playing()&&!document.hidden&&document.hasFocus())lastInput=Date.now();settle();if(shown('dashboard')&&q('study-overview')?.dataset.date!==dayKey(new Date())){const host=q('study-overview');if(host){host.dataset.date=dayKey(new Date());render()}}};
 for(const event of ['pointerdown','keydown','scroll','input','touchstart'])document.addEventListener(event,input,{capture:true,passive:true});
 document.addEventListener('visibilitychange',()=>{settle();if(!document.hidden){lastInput=Date.now();running=eligible();render()}});
 window.addEventListener('focus',()=>{input();render()});window.addEventListener('blur',()=>{settle();running=false});
@@ -49,7 +51,7 @@ window.addEventListener('pagehide',()=>{settle();running=false});
 window.addEventListener('pageshow',()=>{last=lastInput=Date.now();running=eligible();render()});
 window.addEventListener('storage',e=>{if(e.key===KEY)render()});
 const observer=new MutationObserver(()=>{settle();if(eligible()&&!running&&Date.now()-lastInput<IDLE)running=true});
-for(const id of ['dashboard','hub','reader','learn','quiz','roundabout','theory','crossings','hazards']){const el=q(id);if(el)observer.observe(el,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:false})}
+for(const id of ['dashboard','hub','reader','learn','quiz','roundabout','theory','crossings','hazards','films']){const el=q(id);if(el)observer.observe(el,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:false})}
 // Retire only DRIVER's old push worker, if an earlier version registered it.
 if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(regs=>{
  const oldURL=new URL('firebase-messaging-sw.js',location.href).href;
