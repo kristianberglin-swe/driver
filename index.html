@@ -888,12 +888,13 @@ q('readerBtn').onclick=()=>{['learn','quiz','roundabout','theory'].forEach(id=>q
     card('book','Provguide &amp; testprov','Så går teoriprovet till · 50 minuter','<span class="dash-card-sub">70 frågor · mål 52/65</span>','examGuide');
   const interactive=()=>card('cross','Vem kör först?','Animerade korsningar · väjningsregler',meter(crossStats().right,crossStats().wrong,crossStats().total),'crossings')+
     card('car','Cirkulationsplats','Ett eller två körfält',meter([1,2].filter(n=>dp.rounds[n]?.clean).length,[1,2].filter(n=>dp.rounds[n]?.started&&!dp.rounds[n]?.clean).length,2),'roundBtn')+
-    card('car','Virtuell körning','Förarperspektiv · gas, broms och blinkers','<span class="dash-card-sub">Körsimulator</span>','virtualDrive')+
+    card('car','Virtual Driver','Välj körmiljö och träna på att köra','<span class="dash-card-sub">Körsimulatorer</span>','virtualDriverMenu')+
     card('hazard','Upptäck faran','Förutse risker innan något händer',meter(hazardStats().right,hazardStats().wrong,hazardStats().total),'hazards');
   q('hub').innerHTML='<div class="dash-heading"><h2>'+titles[type]+'</h2><p>'+subtitles[type]+'</p></div><div class="dash-cards hub-cards">'+(type==='theory'?theory():type==='prov'?prov():interactive())+'</div>';
  }
  function showFilms(id){hide();q('films').hidden=false;setActive('filmNav');window.driverFilmsOpen?.(id)}
  function go(target){
+ if(target==='virtualDriverMenu'){hide();setActive('practiceNav');q('hub').hidden=false;q('hub').innerHTML='<div class="dash-heading"><h2>Virtual Driver</h2><p>Välj körmiljö</p></div><div class="dash-cards hub-cards">'+card('car','01 – Cirkulationsplats','Befintlig övning · två körfält','<span class="dash-card-sub">Starta övning</span>','virtualDrive')+'</div><p>Fler körmiljöer kommer.</p>';return}
  if(target==='virtualDrive'){hide();setActive('practiceNav');window.driverVirtualOpen();return}
   if(target.startsWith('film:')){showFilms(target.slice(5));return}
   if(target==='hazards'){hide();q('hazards').hidden=false;setActive('practiceNav');window.driverHazardOpen?.();return}
