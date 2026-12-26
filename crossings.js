@@ -115,3 +115,6 @@ function result(){
 window.driverCrossingOpen=()=>{root=q('crossings');newRound()};
 window.driverCrossingClose=()=>{token++;cancelAnimationFrame(frame)};
 })();
+
+// Load the independent Virtual Driver menu module.
+(()=>{const s=document.createElement('script');s.src='virtual-driver-menu.js';document.head.appendChild(s)})();
