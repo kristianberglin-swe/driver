@@ -226,6 +226,20 @@ h2,h3,.dash-card strong,.th-mode-card strong,.re-card strong,.rd-panel-top h3{fo
 .re-section-check .re-mini-q{background:white;margin:6px 0 10px}
 .re-group-result{margin:8px 0 13px;align-items:center}.re-group-result b{font-size:13px}
 @media(max-width:700px){.dash-card strong{font-size:25px}.dash-heading h2{font-size:36px}.re-content h3{font-size:24px}}
+
+/* DRIVER carbon-fibre theme — background inspired by the mobile app artwork.
+   Content remains light on opaque reading surfaces for clear contrast. */
+html{background:#101216}
+body{position:relative;isolation:isolate;min-height:100vh;background:none;color:#18212b}
+body::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,12,16,.07),rgba(8,10,13,.14) 45%,rgba(9,12,16,.07)),url("assets/driver-carbon.webp") center center/cover no-repeat;background-color:#111419}
+.dash-heading h2,.dash-progress-head h2,#learn>h2,.rd-intro h2,.th-home-head h2{color:#f5f7fa;text-shadow:0 2px 6px #0009}
+.dash-heading p,.dash-progress-head p,.dash-storage,#learn>#count,.scope-row label,.rd-intro p,.rd-mode-label,.rd-source,.th-home-head p,.th-source,footer,#reGrid>p{color:#d5dce2}
+.rd-source a,.th-source a,footer a{color:#ffb182;text-decoration-color:#ffb182}
+.dash-card,.dash-panel,.card,.re-card,.re-article,.re-side,.rd-panel,.th-mode-card,.th-config,.th-result-card,.th-navigator,.th-question{box-shadow:0 5px 18px #0005}
+.dash-card:hover,.re-card:hover{box-shadow:0 7px 22px #0007}
+.dash-next,.re-hero{box-shadow:0 4px 18px #0005}
+.re-photo,.re-mini-q,.re-part,.th-config,.rd-panel,.dash-row,.dash-detail-stat{color:#18212b}
+@media(max-width:700px){body::before{background-position:left center;background-size:cover}.dash-heading h2{letter-spacing:.015em}}
 </style><header class="driver-hero"><div class="hero-inner"><div class="hero-kicker">SVENSK KÖRKORTSTEORI · B</div><h1 class="driver-wordmark" aria-label="driver">dr<span class="mark-i">i</span>ver</h1><div class="hero-rule" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="hero-tagline">En bit närmare körkortet!</p></div><div class="hero-edge" aria-hidden="true"></div></header><main><nav id="mainNav" aria-label="Huvudmeny" hidden><button id="homeNav" class="active">Start</button><button id="readNav">Teori</button><button id="signNav">Vägmärken</button><button id="practiceNav">Övningar &amp; prov</button></nav><div hidden><button id="learnBtn">Lär dig vägmärken</button><button id="quizBtn">Testa dig själv</button><button id="roundBtn">Kör i cirkulationsplats</button><button id="theoryBtn">Teoriprov</button><button id="readerBtn">Teori</button></div><section id="dashboard"></section><section id="hub" hidden></section><section id="learn" hidden><h2>Vägmärken för B-körkort</h2><div class="scope-row sign-study-controls"><label for="signStatus">Framsteg<select id="signStatus"><option value="all">Alla</option><option value="new">Ej testade</option><option value="wrong">Behöver repeteras</option><option value="right">Rätt senast</option></select></label><label for="studyScope">Omfattning<select id="studyScope"><option value="core">Grundurval B (68)</option><option value="all">Alla utvalda för B (146)</option></select></label></div><input id="search" placeholder="Sök namn eller beteckning" aria-label="Sök vägmärke"><div class="filters" id="filters"></div><p id="count"></p><div class="grid" id="cards"></div></section><section id="quiz" hidden></section><section id="roundabout" hidden>
   <div class="rd-intro"><div><h2>Kör i cirkulationsplats</h2><p>Fatta ett körbeslut i taget.</p></div><div class="rd-mode-switch"><label class="rd-mode-label" for="rdMode">Övningstyp</label><select id="rdMode" aria-label="Övningstyp"><option value="2">Två körfält</option><option value="1">Ett körfält</option><option value="mix">Blandade uppdrag</option></select></div></div>
   <div class="rd-shell">
