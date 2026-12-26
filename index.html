@@ -106,8 +106,8 @@ nav{grid-template-columns:repeat(3,minmax(0,1fr))}
 .th-bars{display:grid;gap:12px;margin-top:15px}.th-bar-label{display:flex;justify-content:space-between;font-size:14px;gap:8px;margin-bottom:4px}.th-bar{height:9px;border-radius:7px;overflow:hidden;background:#e0e8ed}.th-bar span{display:block;height:100%;background:#4b9e65}
 .th-review{border-top:1px solid #dce5eb;padding:15px 0}.th-review h4{margin:5px 0 8px;font-size:16px}.th-review p{margin:4px 0;font-size:14px}.th-review-list{margin-top:13px}.th-review-select{max-width:250px}.th-history{margin-top:16px}.th-history-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e0e6ea;font-size:13px}.th-source{font-size:12px;color:#5a6c76;margin:15px 0}
 @media(max-width:740px){.th-mode-grid{grid-template-columns:1fr;gap:8px}.th-mode-card{min-height:auto;padding:13px}.th-mode-card strong{font-size:17px}.th-provmode{grid-template-columns:1fr}.th-q-body{padding:15px}.th-q-top{padding:12px 14px}.th-config-grid{grid-template-columns:1fr}.th-num-grid{grid-template-columns:repeat(10,minmax(0,1fr))}.th-num{min-height:32px}.th-result-card{padding:15px}}
-</style><header class="driver-hero"><div class="hero-inner"><div class="hero-kicker">SVENSK KÖRKORTSTEORI · B</div><h1 class="driver-wordmark" aria-label="driver">dr<span class="mark-i">i</span>ver</h1><div class="hero-rule" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="hero-tagline">En bit närmare körkortet!</p></div><div class="hero-edge" aria-hidden="true"></div></header><main><nav><button id="learnBtn" class="active">Lär dig vägmärken</button><button id="quizBtn">Testa dig själv</button><button id="roundBtn">Kör i cirkulationsplats</button><button id="theoryBtn">Körkortsteori</button></nav><section id="learn"><h2>Vägmärken för B-körkort</h2><div class="scope-row"><label for="studyScope">Omfattning<select id="studyScope"><option value="core">Grundurval B (68)</option><option value="all">Alla utvalda för B (146)</option></select></label></div><input id="search" placeholder="Sök namn eller beteckning" aria-label="Sök vägmärke"><div class="filters" id="filters"></div><p id="count"></p><div class="grid" id="cards"></div></section><section id="quiz" hidden></section><section id="roundabout" hidden>
-  <div class="rd-intro"><div><h2>Kör i cirkulationsplats</h2><p>Träna på väjningsplikt, rätt avfart och blinkers i en körövning.</p></div></div>
+.rd-mode-switch{min-width:175px}.rd-mode-switch #rdMode{margin:0}.rd-mode-switch .rd-mode-label{margin-bottom:4px}.rd-prompt{font-size:20px}.rd-controls button{min-height:56px;line-height:1.3}.rd-controls button:not(.primary):not(.rd-blink-on){background:#f7fafb}.rd-controls button:not(.primary):not(.rd-blink-on):hover{background:#fff1e5;border-color:#ef743a}.rd-feedback[hidden]{display:none!important}.rd-foot{border-top:1px solid #e4e9ed;padding-top:10px}.rd-foot button{background:transparent;font-size:12px;min-height:36px}@media(max-width:600px){.rd-mode-switch{width:100%}}</style><header class="driver-hero"><div class="hero-inner"><div class="hero-kicker">SVENSK KÖRKORTSTEORI · B</div><h1 class="driver-wordmark" aria-label="driver">dr<span class="mark-i">i</span>ver</h1><div class="hero-rule" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="hero-tagline">En bit närmare körkortet!</p></div><div class="hero-edge" aria-hidden="true"></div></header><main><nav><button id="learnBtn" class="active">Lär dig vägmärken</button><button id="quizBtn">Testa dig själv</button><button id="roundBtn">Kör i cirkulationsplats</button><button id="theoryBtn">Körkortsteori</button></nav><section id="learn"><h2>Vägmärken för B-körkort</h2><div class="scope-row"><label for="studyScope">Omfattning<select id="studyScope"><option value="core">Grundurval B (68)</option><option value="all">Alla utvalda för B (146)</option></select></label></div><input id="search" placeholder="Sök namn eller beteckning" aria-label="Sök vägmärke"><div class="filters" id="filters"></div><p id="count"></p><div class="grid" id="cards"></div></section><section id="quiz" hidden></section><section id="roundabout" hidden>
+  <div class="rd-intro"><div><h2>Kör i cirkulationsplats</h2><p>Fatta ett körbeslut i taget.</p></div><div class="rd-mode-switch"><label class="rd-mode-label" for="rdMode">Övningstyp</label><select id="rdMode" aria-label="Övningstyp"><option value="2">Två körfält</option><option value="1">Ett körfält</option><option value="mix">Blandade uppdrag</option></select></div></div>
   <div class="rd-shell">
     <div class="rd-board">
       <div class="rd-topbar"><span>ÖVNINGSKÖRNING · <span id="rdLanes">TVÅ KÖRFÄLT</span></span><strong id="rdStage">INFART</strong></div>
@@ -118,7 +118,7 @@ nav{grid-template-columns:repeat(3,minmax(0,1fr))}
       <div class="rd-panel-top"><small id="rdMission">KÖRUPPDRAG</small><h3 id="rdGoal">Tredje avfarten</h3><p id="rdGoalDesc">Vänster · västra vägen</p></div>
       <div class="rd-body">
         <div class="rd-row"><span id="rdLaneStatus">Välj körfält</span><b id="rdScore">0 fel</b></div>
-        <label class="rd-mode-label" for="rdMode">Övningstyp</label><select id="rdMode" aria-label="Övningstyp"><option value="2">Två körfält</option><option value="1">Ett körfält</option><option value="mix">Blandade uppdrag</option></select>
+        
         <div id="rdPrompt" class="rd-prompt"></div>
         <p id="rdDescription" class="rd-prompt-desc"></p>
         <div class="rd-controls" id="rdControls"></div>
@@ -248,15 +248,31 @@ function refresh(){
     buttons=[['wait','Vänta / lämna företräde'],['enter','Kör in']];
   }else if(phase==='circle'){
     title='Du närmar dig avfart '+exit+'.';
-    description=lanes===2&&lane==='inner'
-      ?'Du kör i det inre körfältet. Planera ett säkert byte till yttre körfält före din avfart. '+(checked?(blocked?'Kontroll: bil i yttre körfältet.':'Kontroll: yttre körfält är fritt.'):'')
-      :'Du ska till avfart '+goal+'. Bedöm om du ska fortsätta eller svänga ut.';
     if(lanes===2&&lane==='inner'){
-      buttons.push(['check','Kontrollera spegel och döda vinkeln',checked?'rd-checked':'']);
-      if(blocked)buttons.push(['adapt','Anpassa farten – låt bilen passera']);
-      buttons.push(['blink',blink?'Blinkers: HÖGER (på)':'Blinka höger',blink?'rd-blink-on':''],['change','Byt till yttre körfält']);
-      buttons.push(['continue','Fortsätt i inre körfältet'],['leave','Kör ut här']);
-    }else buttons=[['blink',blink?'Blinkers: HÖGER (på)':'Blinka höger',blink?'rd-blink-on':''],['continue','Fortsätt i cirkulationen'],['leave','Kör ut här','primary']];
+      if(exit===goal){
+        title='Du är kvar i inre körfältet';
+        description='Din avfart är här. Fortsätt ett varv i stället för att göra ett sent, osäkert byte.';
+        buttons=[['continue','Fortsätt ett varv till','primary']];
+      }else if(!checked){
+        title='Förbered utfarten';
+        description=(exit%4+1===goal?'Nästa avfart är din. ':'Du kör i inre körfältet. ')+'Bedöm när du kan förbereda ett byte.';
+        buttons=[['check','Kontrollera yttre körfältet'],['continue','Fortsätt i inre körfältet']];
+      }else if(blocked){
+        title='En bil kör i yttre körfältet';
+        description='Du har kontrollerat spegel och döda vinkeln. Vad gör du nu?';
+        buttons=[['adapt','Anpassa farten – låt bilen passera'],['changeCombined','Blinka och byt körfält nu']];
+      }else{
+        title='Yttre körfältet är fritt';
+        description='Efter kontrollen behöver du välja hur du fortsätter.';
+        buttons=[['changeCombined','Blinka höger och byt körfält'],['continue','Fortsätt i inre körfältet']];
+      }
+    }else if(lanes===2){
+      description='Du kör i yttre körfältet. Din destination är avfart '+goal+'.';
+      buttons=[['continue','Fortsätt i cirkulationen'],['leaveCombined','Blinka höger och kör ut']];
+    }else{
+      description='Du ska till avfart '+goal+'. Bedöm om du ska fortsätta eller svänga ut.';
+      buttons=[['blink',blink?'Blinkers: HÖGER (på)':'Blinka höger',blink?'rd-blink-on':''],['continue','Fortsätt i cirkulationen'],['leave','Kör ut här','primary']];
+    }
   }else{
     title=errors===0?'Perfekt genomfört!':'Bra jobbat – du kom fram!';
     description='Du nådde avfart '+goal+' med '+errors+' felaktiga val. '+(errors?'Öva igen för att klara uppdraget utan fel.':'Du hanterade trafiken och utfarten korrekt.');
@@ -264,7 +280,7 @@ function refresh(){
   }
   q('rdPrompt').textContent=busy?'Bilen rör sig…':title;q('rdDescription').textContent=busy?'Vänta tills nästa beslutspunkt.':description;
   q('rdControls').innerHTML=buttons.map(([id,label,style])=>'<button data-action="'+id+'" class="'+(style||'')+'" '+(busy?'disabled':'')+'>'+label+'</button>').join('');
-  q('rdFeedback').textContent=feedback||'Välj ett körbeslut för att fortsätta.';
+  q('rdFeedback').textContent=feedback||'';q('rdFeedback').hidden=!feedback;
   q('rdFeedback').className='rd-feedback '+tone;
   q('rdMap').setAttribute('aria-label','Cirkulationsplats med '+lanes+' körfält. '+title+' Mål: '+destNames[goal]+'.');
 }
@@ -295,7 +311,7 @@ function animate(path,car,duration,token){
  });
 }
 async function move(paths,after){let token=epoch;busy=true;refresh();let results=await Promise.all(paths.map(([path,car,ms])=>animate(path,car,ms,token)));if(!results.every(Boolean)||token!==epoch)return;busy=false;after();refresh();draw(performance.now())}
-function arrival(){checked=false;blocked=lane==='inner'&&blockAtStart&&(exit===1||exit===goal);other=blocked?at(angleNow+4,outerR()):null}
+function arrival(){checked=false;blocked=lane==='inner'&&blockAtStart&&(exit===1||exit%4+1===goal);other=blocked?at(angleNow+4,outerR()):null}
 async function action(a){
  if(busy)return;
  if(a==='next'){newMission();return}
@@ -317,20 +333,31 @@ async function action(a){
    }
  }
  if(phase!=='circle')return;
+ if(lanes===2&&a==='changeCombined'){
+   if(lane!=='inner'||exit===goal)return;
+   if(!checked){mistake('Kontrollera speglar och döda vinkeln först.');return}
+   if(blocked){mistake('Byt inte när en annan bil finns i körfältet. Anpassa farten och låt bilen passera.');return}
+   blink=true;a='change';
+ }
+ if(lanes===2&&a==='leaveCombined'){
+   if(lane!=='outer')return;
+   if(exit!==goal){mistake('Fel avfart. Din destination är avfart '+goal+'. Fortsätt i cirkulationen.');return}
+   blink=true;a='leave';
+ }
  if(a==='blink'){blink=!blink;message(blink?'Höger blinkers är på.':'Blinkers är av.');return}
  if(lane==='inner'){
     if(a==='check'){checked=true;message(blocked?'Du ser en bil i yttre körfältet. Körfältsbyte är inte säkert just nu.':'Yttre körfält är fritt. Ge tecken och byt när det är säkert.','ok');return}
     if(a==='adapt'){
        if(!blocked){message('Det yttre körfältet är fritt. Kontrollera trafiken innan du byter.');return}
        let start=angleNow,end=angleNow-4;message('Rätt! Anpassa hastigheten så att den andra bilen kan passera utan hinder.','ok');
-       await move([[ring(start,end,innerR()),me,1200],[join(ring(start+4,exitAngle(exit),outerR()),exitPath(exit)),other,1200]],()=>{angleNow=end;other=null;blocked=false;checked=false;blockAtStart=false;message('Bilen har passerat. Kontrollera spegel och döda vinkeln på nytt innan du byter.','ok')});return
+       await move([[ring(start,end,innerR()),me,1200],[join(ring(start+4,exitAngle(exit),outerR()),exitPath(exit)),other,1200]],()=>{angleNow=end;other=null;blocked=false;checked=lanes===2;blockAtStart=false;message(lanes===2?'Bilen har passerat. Ny kontroll: yttre körfält är fritt.':'Bilen har passerat. Kontrollera spegel och döda vinkeln på nytt innan du byter.','ok')});return
     }
     if(a==='change'){
        if(!checked){mistake('Kontrollera spegel och döda vinkeln innan du byter körfält.');return}
        if(blocked){mistake('Byt inte! Den blå bilen finns i körfältet du tänker köra in i. Anpassa farten.');return}
        if(!blink){mistake('Ge tecken till höger innan du byter körfält.');return}
        let end=angleNow-10;message('Rätt! Du kontrollerade trafiken, gav tecken och bytte säkert.','ok');
-       await move([[ring(angleNow,end,innerR(),outerR()),me,900]],()=>{angleNow=end;lane='outer';blink=false;checked=false;message('Du kör nu i det yttre körfältet. Ge ett tydligt högertecken inför din utfart.','ok')});return
+       await move([[ring(angleNow,end,innerR(),outerR()),me,900]],()=>{angleNow=end;lane='outer';blink=false;checked=false;message('Du har bytt säkert. Fortsätt i yttre körfältet fram till din avfart.','ok')});return
     }
     if(a==='leave'){mistake('I denna övning ska du planera utfarten via yttre körfältet. Byt bara när det kan ske säkert. Missar du avfarten, fortsätt ett varv.');return}
  }
