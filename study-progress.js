@@ -15,7 +15,7 @@ function record(from,to){
 }
 const shown=id=>!!q(id)&&!q(id).hidden;
 const inside=(id,sel)=>shown(id)&&!!q(id).querySelector(sel);
-function eligible(){return !document.hidden&&document.hasFocus()&&(shown('learn')||shown('roundabout')||shown('crossings')||inside('reader','.re-article')||inside('quiz','.answers,.match-board,.match-grid,.match-layout')||inside('theory','.th-question,.th-result-card'))}
+function eligible(){return !document.hidden&&document.hasFocus()&&(shown('learn')||shown('roundabout')||shown('crossings')||shown('hazards')||inside('reader','.re-article')||inside('quiz','.answers,.match-board,.match-grid,.match-layout')||inside('theory','.th-question,.th-result-card'))}
 function settle(now=Date.now()){
  if(running&&now>=last&&now-last<=TICK*2)record(last,Math.min(now,lastInput+IDLE));
  last=now;running=eligible()&&now<lastInput+IDLE;
@@ -49,7 +49,7 @@ window.addEventListener('pagehide',()=>{settle();running=false});
 window.addEventListener('pageshow',()=>{last=lastInput=Date.now();running=eligible();render()});
 window.addEventListener('storage',e=>{if(e.key===KEY)render()});
 const observer=new MutationObserver(()=>{settle();if(eligible()&&!running&&Date.now()-lastInput<IDLE)running=true});
-for(const id of ['dashboard','hub','reader','learn','quiz','roundabout','theory','crossings']){const el=q(id);if(el)observer.observe(el,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:false})}
+for(const id of ['dashboard','hub','reader','learn','quiz','roundabout','theory','crossings','hazards']){const el=q(id);if(el)observer.observe(el,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:false})}
 // Retire only DRIVER's old push worker, if an earlier version registered it.
 if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(regs=>{
  const oldURL=new URL('firebase-messaging-sw.js',location.href).href;
