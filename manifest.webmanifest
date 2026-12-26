@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "DRIVER – Svensk körkortsteori",
+  "short_name": "DRIVER",
+  "lang": "sv",
+  "description": "Träna teori, vägmärken och körkortsfrågor för B-körkort.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#141f28",
+  "background_color": "#edf1f5",
+  "icons": [
+    {"src": "assets/driver-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/driver-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
