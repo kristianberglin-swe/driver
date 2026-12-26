@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All reminder records are private; only the authenticated Cloud Function may update them.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
