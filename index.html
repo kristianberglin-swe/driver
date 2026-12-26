@@ -161,6 +161,37 @@ header.driver-hero{min-height:clamp(170px,20vw,245px)}
 .dash-storage{font-size:12px;color:#647683;margin:15px 0 0}.sign-study-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dash-sign-state{display:table;margin-top:5px}
 @media(max-width:700px){header.driver-hero{min-height:185px;align-items:center}.driver-hero::before{background-position:100% 58%;background-size:cover}.driver-hero::after{background:linear-gradient(90deg,#0b111bee 0%,#101722a8 40%,transparent 86%)}.hero-inner{padding:18px}.driver-wordmark{font-size:clamp(60px,13vw,90px)}#mainNav{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}#mainNav button{min-height:45px;font-size:13px}.dash-cards{grid-template-columns:1fr;gap:9px}.dash-card{min-height:auto;display:grid;grid-template-columns:48px 1fr;gap:3px 12px;padding:13px}.dash-icon{width:45px;height:45px;grid-row:1/5}.dash-icon svg{width:26px;height:26px}.dash-card strong{font-size:20px}.dash-card-link{grid-column:2}.dash-card .dash-meter{grid-column:2}.dash-card-sub{grid-column:2}.dash-panels{grid-template-columns:1fr}.dash-next{padding:13px;gap:10px}.dash-next h3{font-size:17px}.dash-next button{padding:9px;font-size:13px}.dash-panel summary{font-size:14px}}
 @media(max-width:380px){.dash-next{display:block}.dash-next button{margin-top:10px;width:100%}.dash-row{gap:4px}.dash-pill{font-size:9px;padding:3px 4px}}
+
+/* DRIVER — dimensional, glossy pictogram badges */
+.dash-card{transition:box-shadow .18s ease,transform .18s ease,border-color .18s ease}
+.dash-card:hover{box-shadow:0 10px 24px #172b3b20;transform:translateY(-2px)}
+.dash-icon{
+ --gloss-top:#72bdff;--gloss-mid:#227ace;--gloss-bottom:#123d78;--gloss-edge:#174d8b;
+ position:relative;isolation:isolate;overflow:hidden;flex:none;
+ width:72px;height:72px;border-radius:18px;margin:0 0 3px;
+ background:linear-gradient(155deg,var(--gloss-top) 0%,var(--gloss-mid) 42%,var(--gloss-bottom) 100%);
+ color:#f8fcff;border:1px solid var(--gloss-edge);
+ box-shadow:inset 0 1px 2px #fff9,inset 0 -3px 4px #0005,0 4px 0 var(--gloss-edge),0 8px 11px #1a2e3b38;
+}
+.dash-icon.sign{
+ --gloss-top:#ffcd78;--gloss-mid:#f47d28;--gloss-bottom:#ab3d12;--gloss-edge:#a64b18;
+ background:linear-gradient(155deg,var(--gloss-top),var(--gloss-mid) 42%,var(--gloss-bottom));color:#fff9ed
+}
+.dash-icon.practice{
+ --gloss-top:#80ddb4;--gloss-mid:#239a60;--gloss-bottom:#115737;--gloss-edge:#175e40;
+ background:linear-gradient(155deg,var(--gloss-top),var(--gloss-mid) 42%,var(--gloss-bottom));color:#f3fff8
+}
+.dash-icon.car{
+ --gloss-top:#b6c8d8;--gloss-mid:#526d86;--gloss-bottom:#24394d;--gloss-edge:#2d485e;
+ background:linear-gradient(155deg,var(--gloss-top),var(--gloss-mid) 42%,var(--gloss-bottom));color:#f5fbff
+}
+.dash-icon::before{content:"";position:absolute;inset:2px 2px auto;height:46%;border-radius:15px 15px 55% 40%/15px 15px 23% 22%;background:linear-gradient(180deg,#ffffff85,#ffffff0a);z-index:0;pointer-events:none}
+.dash-icon::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff42;pointer-events:none}
+.dash-icon svg{position:relative;z-index:1;width:42px;height:42px;stroke-width:1.9;filter:drop-shadow(0 1px 0 #fff6) drop-shadow(0 2px 2px #0009)}
+#mainNav button svg{filter:drop-shadow(0 1px 0 #fff9)}
+#mainNav button.active svg{filter:drop-shadow(0 2px 1px #56290c66)}
+@media(max-width:700px){.dash-card{grid-template-columns:58px 1fr;column-gap:13px}.dash-icon{width:53px;height:53px;border-radius:13px;margin:0}.dash-icon svg{width:32px;height:32px}.dash-icon::before{border-radius:11px 11px 50% 40%}}
+@media(prefers-reduced-motion:reduce){.dash-card{transition:none}.dash-card:hover{transform:none}}
 </style><header class="driver-hero"><div class="hero-inner"><div class="hero-kicker">SVENSK KÖRKORTSTEORI · B</div><h1 class="driver-wordmark" aria-label="driver">dr<span class="mark-i">i</span>ver</h1><div class="hero-rule" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="hero-tagline">En bit närmare körkortet!</p></div><div class="hero-edge" aria-hidden="true"></div></header><main><nav id="mainNav" aria-label="Huvudmeny" hidden><button id="homeNav" class="active">Start</button><button id="readNav">Teori</button><button id="signNav">Vägmärken</button><button id="practiceNav">Övningar &amp; prov</button></nav><div hidden><button id="learnBtn">Lär dig vägmärken</button><button id="quizBtn">Testa dig själv</button><button id="roundBtn">Kör i cirkulationsplats</button><button id="theoryBtn">Teoriprov</button><button id="readerBtn">Teori</button></div><section id="dashboard"></section><section id="hub" hidden></section><section id="learn" hidden><h2>Vägmärken för B-körkort</h2><div class="scope-row sign-study-controls"><label for="signStatus">Framsteg<select id="signStatus"><option value="all">Alla</option><option value="new">Ej testade</option><option value="wrong">Behöver repeteras</option><option value="right">Rätt senast</option></select></label><label for="studyScope">Omfattning<select id="studyScope"><option value="core">Grundurval B (68)</option><option value="all">Alla utvalda för B (146)</option></select></label></div><input id="search" placeholder="Sök namn eller beteckning" aria-label="Sök vägmärke"><div class="filters" id="filters"></div><p id="count"></p><div class="grid" id="cards"></div></section><section id="quiz" hidden></section><section id="roundabout" hidden>
   <div class="rd-intro"><div><h2>Kör i cirkulationsplats</h2><p>Fatta ett körbeslut i taget.</p></div><div class="rd-mode-switch"><label class="rd-mode-label" for="rdMode">Övningstyp</label><select id="rdMode" aria-label="Övningstyp"><option value="2">Två körfält</option><option value="1">Ett körfält</option><option value="mix">Blandade uppdrag</option></select></div></div>
   <div class="rd-shell">
