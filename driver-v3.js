@@ -150,27 +150,115 @@ const parking=[
  ['P','Endast personbil','Du kör en lätt lastbil registrerad som lastbil. Får du parkera?',['Nej, anvisningen begränsar platsen till personbil.','Ja, alla B-fordon räknas som personbil.','Ja, om bilen väger under 3,5 ton.'],'Registrerat fordonsslag avgör; B-behörighet i sig ändrar inte fordonsslaget.']
 ];
 const scan=[
- ['Skola och övergångsställe','Du kör 30 km/h genom ett bostadsområde. Vilka två ledtrådar måste du prioritera?',['Barn springer efter en boll mot gatan','Bil har stannat före övergångsstället','Biblioteksskylt på en byggnad','Parkerad bil långt bort på en sidogata'],[0,1],'Sänk farten tidigt och var beredd att stanna. Barn och en skymd gående kan komma ut i körbanan.'],
+ ['Skola och övergångsställe','Du kör 30 km/h genom ett bostadsområde. Vilka två ledtrådar måste du prioritera?',['Barn springer efter en boll mot gatan','Bil har stannat före övergångsstället','Biblioteksskylt på en byggnad','Parkerad bil vid en sidogata'],[0,1],'Sänk farten tidigt och var beredd att stanna. Barn och en skymd gående kan komma ut i körbanan.'],
  ['Landsväg och traktor','Du närmar dig en långsam traktor. Vilka två ledtrådar avgör om du kan påbörja omkörning?',['Heldragen mittlinje','Skymt krön framför','Vägvisare till en ort 10 km bort','Färgen på traktorn'],[0,1],'Avstå. Heldragen linje och begränsad sikt gör manövern olämplig eller otillåten.'],
- ['Grönt ljus i stad','Du ska svänga höger vid grönt. Vilka två ledtrådar prioriterar du?',['Cyklist på höger sida fortsätter framåt','Gående är på övergångsstället efter svängen','Reklamskylt på fasaden','Bilmodell på mötande parkerad bil'],[0,1],'Grönt ger inte rätt att utsätta andra för fara. Kontrollera cykeltrafik och lämna gående företräde.'],
+ ['Grönt ljus i stad','Du ska svänga höger vid grönt. Vilka två ledtrådar prioriterar du?',['Cyklist på höger sida fortsätter framåt','Gående är på övergångsstället efter svängen','Reklamskylt på fasaden','Färgen på bilen på tvärgatan'],[0,1],'Grönt ger inte rätt att utsätta andra för fara. Kontrollera cykeltrafik och lämna gående företräde.'],
  ['Rondell med två körfält','Du ligger i inre körfältet och närmar dig avfarten. Vilka två ledtrådar är viktigast?',['Bil ligger bredvid dig i yttre körfält','Din avfart närmar sig','Plantering i rondellens mitt','Färg på hus vid nästa avfart'],[0,1],'Byt inte körfält genom att tränga dig in. Kör hellre ett varv till om säker lucka saknas, och signalera höger vid utfart.'],
  ['Motorväg och påfart','Du ser ett accelerationsfält. Vilka två faktorer kräver uppmärksamhet?',['En bil accelererar för att ansluta','Tät trafik i körfältet bredvid dig','En ortsskylt långt fram','En fågel på en avlägsen äng'],[0,1],'Skapa marginal och underlätta anslutning om det kan ske säkert. Byt inte fil utan kontroll.'],
  ['Vägarbete','Du närmar dig ett vägarbete. Vilka två uppgifter kommer först?',['Tillfällig körfältsanvisning','Arbetare intill vägen','Färg på en container','Avståndsskylt till nästa rastplats'],[0,1],'Följ tillfällig anvisning och sänk farten så att du inte utsätter arbetare eller andra för fara.']
 ];
 function trafficScene(title){
- const car=(x,y,c,angle=0)=>'<g transform="translate('+x+' '+y+') rotate('+angle+')"><rect x="-12" y="-23" width="24" height="46" rx="6" fill="'+c+'" stroke="#182a31" stroke-width="2"/><rect x="-8" y="-13" width="16" height="9" rx="2" fill="#b9dbe5"/><rect x="-8" y="12" width="16" height="7" rx="2" fill="#7fa3af"/><path d="M-9-20h5m8 0h5" stroke="#fff9db" stroke-width="3"/><path d="M-9 20h5m8 0h5" stroke="#ff5154" stroke-width="3"/></g>';
- const pedestrian=(x,y)=>'<g transform="translate('+x+' '+y+')" stroke="#162b36" stroke-width="3" stroke-linecap="round"><circle cy="-10" r="5" fill="#e7ac83" stroke="none"/><path d="M0-4v12m-7-8L0 2l7-2m-7 8-7 9m7-9 7 9"/></g>';
- const text=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" paint-order="stroke" stroke="#213240" stroke-width="3">'+t+'</text>';
- const base='<rect width="360" height="260" fill="#92b387"/><rect x="105" width="150" height="260" fill="#545d63"/><path d="M180 0v260" stroke="#f8f6df" stroke-width="2" stroke-dasharray="14 12"/><path d="M105 0v260M255 0v260" stroke="#e4e6d8" stroke-width="4"/>';
- const zebra='<g fill="#e7e8e2">'+Array.from({length:10},(_,i)=>'<rect x="'+(111+i*14)+'" y="95" width="8" height="24"/>').join('')+'</g>';
- let s=base,own=car(220,218,'#ed742d'); 
- if(title.startsWith('Skola'))s+=zebra+car(140,72,'#e1e7e9',180)+car(219,70,'#b1b8c5')+pedestrian(271,122)+'<circle cx="254" cy="127" r="7" fill="#eacb37" stroke="#344" stroke-width="2"/><rect x="267" y="24" width="73" height="50" rx="3" fill="#ba997f"/>'+text(300,52,'Bibliotek')+own;
- else if(title.startsWith('Landsväg'))s+='<path d="M180 0v260" stroke="#fff" stroke-width="3"/><path d="M105 65q75-44 150 0" fill="#adb9a6" opacity=".8"/><g transform="translate(220 115)"><rect x="-14" y="-18" width="28" height="36" rx="4" fill="#367548"/><rect x="-19" y="3" width="8" height="22" rx="3" fill="#26353b"/><rect x="11" y="3" width="8" height="22" rx="3" fill="#26353b"/><rect x="-9" y="-7" width="18" height="13" fill="#b5dce7"/></g>'+own+text(180,35,'Krön');
- else if(title.startsWith('Grönt'))s+='<rect y="43" width="360" height="101" fill="#545d63"/><path d="M0 94h360" stroke="#eee" stroke-dasharray="13 10"/>'+zebra+'<rect x="247" y="145" width="11" height="25" rx="2" fill="#22333e"/><circle cx="252.5" cy="164" r="4" fill="#5cf384"/>'+pedestrian(248,105)+'<g stroke="#124359" stroke-width="3" fill="none"><circle cx="248" cy="186" r="7"/><circle cx="248" cy="205" r="7"/><path d="M248 186v19m0-14 8 8"/></g>'+own;
- else if(title.startsWith('Rondell')){s='<rect width="360" height="260" fill="#91ab83"/><path d="M180 0v260M0 130h360" stroke="#545d63" stroke-width="74"/><circle cx="180" cy="130" r="88" fill="#545d63" stroke="#e7ebdf" stroke-width="3"/><circle cx="180" cy="130" r="62" fill="none" stroke="#f7f5de" stroke-dasharray="9 8" stroke-width="2"/><circle cx="180" cy="130" r="38" fill="#668852"/>'+car(229,161,'#ed742d',-45)+car(250,176,'#d7e4ea',-45)+text(294,117,'Avfart');}
- else if(title.startsWith('Motorväg'))s='<rect width="360" height="260" fill="#92b387"/><rect x="65" width="164" height="260" fill="#545d63"/><path d="M147 0v260" stroke="#eee" stroke-width="2" stroke-dasharray="14 12"/><path d="M325 260Q298 145 215 85" fill="none" stroke="#545d63" stroke-width="63"/><path d="M289 233 220 122" stroke="#eee" stroke-dasharray="10 10"/>'+car(185,220,'#ed742d')+car(110,195,'#c9dce6')+car(112,92,'#aeccda')+car(276,199,'#f1dfaa',-28);
- else s+=own+'<rect x="107" y="38" width="66" height="130" fill="#797169"/>'+Array.from({length:5},(_,i)=>'<path d="M'+(155+i*8)+' '+(170-i*27)+'l-6 13h12z" fill="#ffb331" stroke="#fff" stroke-width="2"/>').join('')+pedestrian(259,78)+text(138,35,'Arbete');
- return '<svg viewBox="0 0 360 260" role="img" aria-label="Schematisk trafiksituation: '+esc(title)+'" style="width:100%;display:block;border-radius:12px;background:#92b387">'+s+text(180,251,title.startsWith('Rondell')?'Orange bil = du':'Orange bil = du')+'</svg>';
+ // Draw all six scenarios as right-hand-traffic teaching diagrams.
+ // Every vehicle faces its actual direction. Movement is opt-in and does not change the question.
+ const W=560,H=390,CX=280,CY=195,road='#525d64',line='#f7f6e8',grass='#97b88b',pave='#d9ded5',ink='#21363e';
+ const rect=(x,y,w,h,fill,rx=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'"/>';
+ const path=(d,stroke,width=2,dash='')=>'<path d="'+d+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+ const circle=(x,y,r,fill,stroke='none',sw=0)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+ const txt=(x,y,t,fill=ink,size=12)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+fill+'" font-family="system-ui,sans-serif" font-weight="700" font-size="'+size+'">'+esc(t)+'</text>';
+ const box=(x,y,w,h,t,fill='#e8f0eb',fg=ink)=>rect(x,y,w,h,fill,5)+txt(x+w/2,y+h/2+4,t,fg,12);
+ const car=(x,y,c,angle=0,own=false)=>'<g transform="translate('+x+' '+y+') rotate('+angle+')">'+(own?'<rect x="-15" y="-25" width="30" height="50" rx="8" fill="none" stroke="#fff4d7" stroke-width="2.5"/>':'')+rect(-12,-22,24,44,c,6)+rect(-8,-14,16,10,'#b4d7e3',2)+rect(-8,8,16,7,'#8baebb',2)+path('M-8 -19h5 M3 -19h5','#fff5cd',2.4)+path('M-8 19h5 M3 19h5','#ef5e64',2.5)+'</g>';
+ const pedestrian=(x,y,angle=0,c='#304c61',child=false)=>'<g transform="translate('+x+' '+y+') rotate('+angle+') scale('+(child?.78:1)+')"><circle cx="0" cy="-10" r="5" fill="#edb98a"/><path d="M0 -4v11 M-7 0 0 2 7 -1" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/><path d="M0 7l-6 10m6-10 6 10" stroke="#273d46" stroke-width="3" stroke-linecap="round"/></g>';
+ const bike=(x,y,angle=0)=>'<g transform="translate('+x+' '+y+') rotate('+angle+')"><g fill="none" stroke="#162b36" stroke-width="2.3"><ellipse cy="-13" rx="3.5" ry="6.5"/><ellipse cy="12" rx="3.5" ry="6.5"/><path d="M0-12v24 M-7-8H7 M-5 3H5"/></g><circle cy="-3" r="5" fill="#e2a36f"/><path d="M0 2v7M-6-5h12" stroke="#357aa2" stroke-width="4" stroke-linecap="round"/></g>';
+ const arrow=(x,y,angle=0,col=line)=>'<g transform="translate('+x+' '+y+') rotate('+angle+')" fill="'+col+'"><path d="M0 -14l-7 10h4v11h6V-4h4z"/></g>';
+ const flow=(d,col='#e9e9dc')=>'<path d="'+d+'" stroke="'+col+'" fill="none" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#flowArrow)"/>';
+ const anim=(body,from,to,dur='2.5s',type='translate')=>'<g>'+body+'<animateTransform attributeName="transform" type="'+type+'" from="'+from+'" to="'+to+'" begin="indefinite" dur="'+dur+'" fill="freeze"/></g>';
+ const cone=(x,y)=>'<g transform="translate('+x+' '+y+')"><rect x="-6" y="-3" width="12" height="7" rx="1" fill="#313a40"/><path d="M0-10-5 2H5Z" fill="#fb8025" stroke="#fff2db" stroke-width=".8"/><path d="M-2-2h4" stroke="white" stroke-width="2"/></g>';
+ const hedge=(x,y,w,h)=>rect(x,y,w,h,'#71966b',8);
+ const tree=(x,y)=>circle(x+2,y+2,13,'#76936c')+circle(x,y,12,'#567f53')+circle(x-3,y-3,8,'#6d985f');
+ const building=(x,y,w,h,name)=>rect(x+3,y+3,w,h,'#78926f',5)+rect(x,y,w,h,'#c7ab90',5)+rect(x+5,y+5,w-10,h-10,'#d7c3ad',3)+txt(x+w/2,y+h/2+4,name,ink,12);
+ const zebraH=(x,y,w,h=25)=>Array.from({length:Math.floor(w/13)},(_,i)=>rect(x+i*13,y,8,h,line,1)).join('');
+ const zebraV=(x,y,h,w=25)=>Array.from({length:Math.floor(h/13)},(_,i)=>rect(x,y+i*13,w,8,line,1)).join('');
+ const blue=(x,y,t,w=74)=>box(x,y,w,24,t,'#11649c','#fff');
+ const direction=(x,y,angle=0)=>arrow(x,y,angle,'#c4cbd0');
+ const crossingSign=(x,y)=>'<g transform="translate('+x+' '+y+')"><rect width="29" height="29" rx="1" fill="#1264ac" stroke="white" stroke-width="1"/><path d="M14.5 3 26 24H3Z" fill="white"/><path d="M7 22h15m-14-2h13" stroke="#22303b" stroke-width="1.1"/><circle cx="15" cy="9" r="2" fill="#22303b"/><path d="M15 12l-2 4-4 3m4-3 5 4m-3-7 4 2" stroke="#22303b" stroke-width="1.7" stroke-linecap="round" fill="none"/></g>';
+ const cover=rect(0,0,W,H,grass);
+ let s=cover,motion='',caption='';
+ if(title.startsWith('Skola')){
+  // Player and stopped car both northbound in right lane; child and ball at right curb.
+  s+=rect(196,0,168,H,pave)+rect(217,0,126,H,road)+path('M217 0V390 M343 0V390',line,2)+path('M280 0V129 M280 160V390',line,2,'13 12');
+  s+=building(375,15,160,63,'Bibliotek')+hedge(374,87,157,24)+building(27,30,122,61,'Bostäder')+rect(0,287,100,20,'#aab4ae',2)+rect(0,300,219,47,pave)+rect(0,307,219,33,road)+path('M0 307H217 M0 340H217',line,2)+rect(24,287,59,20,'#89969b',2)+car(52,297,'#728c9f',90);
+  s+=zebraH(219,131,124,27)+rect(310,173,24,3,line)+crossingSign(365,130)+direction(248,66,180)+direction(310,284,0);
+  s+=car(311,196,'#cfdce3',0)+car(248,103,'#7d9ba9',180)+car(310,323,'#ec792f',0,true);
+  s+=pedestrian(389,258,5,'#e47946',true)+path('M377 246q-13-3-21 1','#6b825e',1.8,'3 4');
+  motion=anim(circle(371,245,6,'#f5d761','#51623d',1.5),'0 0','-14 0','1.4s')+anim('<g>'+pedestrian(389,258,-75,'#df683b',true)+'</g>','0 0','-12 -6','1.6s');
+  // Replace the static alternate child by the animated child.
+  s=s.replace(pedestrian(389,258,5,'#e47946',true),'');
+  caption='Körning uppåt i bilden. Se både körbanan och området vid sidan av vägen.';
+ }else if(title.startsWith('Landsväg')){
+  // Continuous solid centre line up to and over crest; hill indicated by landscape contours, not a road obstruction.
+  s+=rect(221,0,118,H,road)+path('M221 0V390 M339 0V390',line,2)+path('M280 0V390',line,3);
+  s+=path('M0 81Q113 5 218 51','#7da273',19)+path('M342 52Q456 8 560 78','#7da273',19)+path('M6 69Q110 9 218 43','#acc499',2)+path('M342 43Q450 9 554 70','#acc499',2);
+  s+=Array.from({length:7},(_,i)=>tree(33+(i%3)*51,126+i*34)+tree(393+(i%3)*52,126+i*34)).join('');
+  s+=box(358,40,111,25,'Skymt krön','#eef1e6')+blue(355,172,'LINDÅS 10',92);
+  const tractor='<g transform="translate(309 174)"><rect x="-13" y="-23" width="26" height="40" rx="4" fill="#4a8b4e"/>'+rect(-19,-20,8,15,'#2d393e',2)+rect(11,-20,8,15,'#2d393e',2)+rect(-22,2,11,23,'#25353a',2)+rect(11,2,11,23,'#25353a',2)+rect(-10,-2,20,15,'#b9dbe5',3)+path('M-9-20h6m6 0h6','#fff6cf',2)+path('M-10 19h5m5 0h5','#e96360',2)+'</g>';
+  s+=car(309,315,'#ec792f',0,true)+direction(250,220,180)+direction(308,85,0);
+  motion=anim(tractor,'0 0','0 -18','3s');
+  caption='Körning uppåt i bilden. Kartan visar krönets läge schematiskt.';
+ }else if(title.startsWith('Grönt')){
+  // True four-way crossing. The pedestrian crosses the eastbound exit, not the northbound approach.
+  s+=rect(200,0,160,H,pave)+rect(0,120,W,150,pave)+rect(220,0,120,H,road)+rect(0,140,W,110,road);
+  s+=path('M220 0V140 M340 0V140 M220 250V390 M340 250V390 M0 140H220 M340 140H560 M0 250H220 M340 250H560',line,2);
+  s+=path('M280 0V138 M280 267V390 M0 195H218 M370 195H560',line,2,'14 12');
+  s+=zebraV(377,142,107,27)+path('M285 278H337',line,3)+rect(345,250,15,140,'#a4b7a3')+rect(345,0,15,140,'#a4b7a3')+path('M352 385V263 M352 140V0','#e4ede0',2,'5 7')+path('M346 250V140 M358 250V140','#d8e6d9',1.8,'5 6');
+  s+=building(395,30,128,59,'Reklam')+car(178,165,'#a6b0bd',-90)+rect(370,263,7,30,'#263b44',2)+circle(373.5,269,2.4,'#792f38')+circle(373.5,278,2.4,'#72643e')+circle(373.5,287,3.2,'#63ef90');
+  s+=car(309,330,'#ec792f',0,true)+direction(250,75,180)+direction(456,221,90);
+  s+=flow('M307 299V231Q307 221 326 221H364','#ffba77');
+  motion=anim(bike(352,306,0),'0 0','0 -19','2.3s')+anim(pedestrian(390,190,180,'#3b5f82'),'0 0','0 18','2.5s');
+  caption='Den orange streckade pilen visar din planerade högersväng.';
+ }else if(title.startsWith('Rondell')){
+  // Counter-clockwise traffic, cars tangent to rings. Lane widths 36 px; vehicles never overlap.
+  const R=139,I=65,M=102;
+  s+=rect(CX-66,0,132,H,road)+rect(0,CY-66,W,132,road);
+  s+=path('M214 0V67 M346 0V67 M214 323V390 M346 323V390 M0 129H151 M409 129H560 M0 261H151 M409 261H560',line,2);
+  s+=path('M280 0V56 M280 334V390 M0 195H141 M419 195H560',line,3);
+  // Add separate approach-lane guides in each direction without crossing the circle.
+  s+=path('M247 0V60 M313 0V60 M247 332V390 M313 332V390 M0 162H145 M0 228H145 M415 162H560 M415 228H560',line,1.5,'7 7');
+  s+=circle(CX,CY,R,road)+circle(CX,CY,I,'#739b69',line,2)+ '<circle cx="280" cy="195" r="'+M+'" fill="none" stroke="'+line+'" stroke-width="2.2" stroke-dasharray="10 8"/>';
+  // Reveal the four mouths; cover outer edge only along each road opening, not the island or lane divider.
+  for(const start of [29,119,209,299]){const pt=a=>[CX+R*Math.cos(a*Math.PI/180),CY+R*Math.sin(a*Math.PI/180)];const a=pt(start),b=pt(start+32);s+=path('M'+a.join(' ')+' A'+R+' '+R+' 0 0 1 '+b.join(' '),line,2)}
+  s+=tree(258,183)+tree(300,208)+tree(282,170)+blue(462,273,'AVFART',82)+building(455,35,86,56,'Hus');
+  const polar=(r,a)=>[CX+r*Math.cos(a*Math.PI/180),CY+r*Math.sin(a*Math.PI/180)];
+  const p1=polar(83,43),p2=polar(120,43),p3=polar(120,232);
+  s+=direction(296,357,0)+direction(263,31,180)+direction(518,245,90)+direction(42,145,-90);
+  s+=car(p3[0],p3[1],'#a0b7c3',232);
+  // Rotating both adjacent cars around the roundabout centre preserves lane and direction.
+  motion=anim(car(p1[0],p1[1],'#ec792f',43,true)+car(p2[0],p2[1],'#dce4e7',43),'0 280 195','-13 280 195','2.6s','rotate');
+  caption='Båda bilarna kör motsols. Orange bil ligger i inre körfältet; nästa avfart är åt höger i bilden.';
+ }else if(title.startsWith('Motorväg')){
+  // Two parallel northbound lanes and a distinct right-side acceleration lane that tapers into the right lane.
+  s+=rect(0,0,560,H,'#a1be8f')+rect(35,0,21,H,'#73946c')+rect(67,0,57,H,'#90ad80')+path('M124 0V390','#d2d7cf',3)+path('M119 0V390','#6d7f72',2);
+  s+=rect(145,0,140,H,road)+path('M145 0V390 M285 0V95',line,2)+path('M215 0V390',line,2,'14 12');
+  s+='<path d="M380 390 H315 L315 265 Q315 190 285 160 V95 Q378 169 380 265Z" fill="'+road+'"/>';
+  // The actual join keeps a straight main lane edge and dashed boundary through taper.
+  s+=path('M285 95Q380 171 380 265V390',line,2)+path('M285 95V180',line,2,'11 11')+path('M285 0V95 M285 180V390 M315 390V270Q315 190 285 160',line,2);
+  s+=car(180,63,'#9dadb8',0)+car(180,145,'#d2dee6',0)+car(180,249,'#7a99ad',0)+car(251,312,'#ec792f',0,true)+car(250,120,'#bec9cf',0);
+  s+=blue(415,27,'LINDÅS 12',110)+tree(458,102)+tree(500,156)+circle(478,287,13,'#87a478')+path('M482 279q8-11 16-2q8-9 16-1','#334d48',2);
+  motion=anim(car(344,302,'#e7d4a0',0),'0 0','0 -30','2.4s')+anim(car(250,226,'#738e98',0),'0 0','0 -16','2.4s');
+  s+=direction(180,345,0)+direction(251,47,0)+direction(344,352,0);
+  caption='Alla visade fordon kör uppåt. Påfartsbilen ligger i ett separat accelerationsfält till höger.';
+ }else{
+  // Both lanes northbound; right lane is closed by a taper of cones; worker stands behind barrier, outside live traffic.
+  s+=rect(165,0,170,H,road)+path('M165 0V390 M335 0V390',line,2)+path('M250 0V390',line,2,'13 12');
+  s+=rect(255,17,75,126,'#9b9883',3)+rect(260,30,62,47,'#807b6b',3)+rect(352,31,96,60,'#a3a6a0',4)+rect(361,41,78,40,'#8f9999',3);
+  s+=path('M254 11V146','#f1e8d1',6)+Array.from({length:8},(_,i)=>rect(251,16+i*16,6,8,'#e47935',1)).join('');
+  s+=Array.from({length:6},(_,i)=>cone(255+i*13,155+i*20)).join('')+Array.from({length:4},(_,i)=>cone(255,28+i*29)).join('');
+  s+=pedestrian(295,105,0,'#e77d24')+circle(295,95,5,'#f2d049')+circle(320,103,7,'#cbb279');
+  s+=rect(317,255,19,32,'#efca3f',2)+path('M319 260l15 7m-15 5 15 7','#d74435',4)+circle(326,247,13,'#0e5d96','white',1.8)+path('M333 240l-13 13m0 0v-8m0 8h8','white',2.7)+blue(365,335,'RASTPLATS 2',126);
+  s+=car(207,103,'#bacbd3',0)+direction(207,320,0);
+  motion=anim(car(292,331,'#ec792f',0,true),'0 0','0 -13','2s');
+  caption='Körning uppåt i bilden. Läs anvisningarna och studera omgivningen.';
+ }
+ return '<div class="scan-visual"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Schematisk trafiksituation: '+esc(title)+'" style="width:100%;height:auto;display:block;border-radius:12px;background:#97b88b"><defs><marker id="flowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#ffba77"/></marker></defs>'+s+motion+'</svg><div class="scan-legend"><span><i></i> Din bil</span><button type="button" class="scan-motion-btn" aria-label="Spela upp rörelsen i trafikbilden">▶ Visa rörelse</button></div><p class="scan-caption">'+esc(caption)+'</p></div>';
 }
 function renderCase(){
  const st=state, c=st.items[st.i];
@@ -183,6 +271,7 @@ function renderCase(){
  const multi=mode==='scan';
  const selected=st.picked;const ok=selected.length===right.length&&right.every(i=>selected.includes(i));
  frame(modules.find(m=>m[0]===mode)[1],(st.i+1)+' av '+st.items.length+' · '+st.right+' rätt','<div class="lab-case"><div>'+visual+'</div><div class="lab-panel"><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p><div class="lab-answers">'+st.order.map(i=>'<button data-answer="'+i+'" '+(st.answered?'disabled':'')+' class="'+(st.answered?(right.includes(i)?'correct':selected.includes(i)?'wrong':''):selected.includes(i)?'selected':'')+'" aria-pressed="'+selected.includes(i)+'">'+esc(options[i])+'</button>').join('')+'</div>'+(st.answered?'<div role="status" class="lab-feedback '+(ok?'good':'bad')+'"><b>'+(ok?'Rätt!':'Inte riktigt.')+'</b> '+esc(why)+'</div><button id="labNext" class="primary">'+(st.i===st.items.length-1?'Visa resultat':'Nästa uppgift →')+'</button>':multi?'<button id="labCheck" class="primary" '+(selected.length!==right.length?'disabled':'')+'>Kontrollera två val</button>':'')+'</div></div>'+(mode==='lamps'?'<p class="lab-note">Exempelsymboler – kontrollera alltid symboler och åtgärder i bilens instruktionsbok.</p>':''));
+ if(mode==='scan'){const play=root().querySelector('.scan-motion-btn');if(play)play.onclick=()=>{root().querySelectorAll('.scan-visual animateTransform').forEach(a=>{if(typeof a.beginElement==='function')a.beginElement()})}}
  root().querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(st.answered)return;let i=+b.dataset.answer;if(multi){if(selected.includes(i))st.picked=selected.filter(n=>n!==i);else if(selected.length<right.length)selected.push(i);renderCase()}else{st.picked=[i];answer()}});
  function answer(){if(st.answered)return;st.answered=true;const good=st.picked.length===right.length&&right.every(i=>st.picked.includes(i));if(good)st.right++;log(good);renderCase()}
  if(q('labCheck'))q('labCheck').onclick=answer;
@@ -209,3 +298,5 @@ window.driverLabsOpen=open;window.driverLabsStats=()=>stats;
 })();
 
 {const style=document.createElement('style');style.textContent="#driverLabs{max-width:1160px;margin:auto}#driverLabs[hidden]{display:none}\n.lab-reader-link{margin:0 0 15px}.lab-reader-link button{display:flex;width:100%;text-align:left;justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;border:1px solid #e67b41;border-radius:13px;background:#fff2e8;color:#70300f;flex-wrap:wrap}.lab-reader-link span{font-size:.87rem;font-weight:600}.lab-reader-link b{font-size:1.04rem}\n.lab-frame{padding:clamp(12px,3vw,26px);border-radius:16px;background:#f6f7fa;color:#172d39}.lab-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}.lab-top h2{margin:0 0 6px;font-size:clamp(23px,4vw,36px)}.lab-top p{margin:0;color:#52636f;max-width:750px}.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.lab-tile{min-height:180px;border:1px solid #d5dfe6;background:#fff;text-align:left;border-radius:16px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:11px;color:#192d3c;box-shadow:0 3px 12px #253c4910}.lab-tile:hover{border-color:#f36b2b}.lab-tile strong{font-size:1.16rem}.lab-tile span:not(.lab-icon){font-size:.9rem;line-height:1.4;color:#506271}.lab-tile small{margin-top:auto;color:#a34816;font-weight:bold}.lab-icon{color:#dc5d21;background:#fff1e5;padding:12px;border-radius:13px;line-height:0}.lab-case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;margin-bottom:16px;align-items:start}.lab-panel{border:1px solid #d6e0e8;background:#fff;padding:clamp(12px,3vw,24px);border-radius:14px;min-width:0}.lab-panel h3{margin-top:0;font-size:1.3rem}.lab-panel p{line-height:1.55}.lab-answers{display:grid;gap:9px;margin:12px 0}.lab-answers button{text-align:left;white-space:normal;background:#f4f7f9;border:1px solid #d4dfe8;color:#172d39;padding:13px;border-radius:9px;min-height:48px;line-height:1.4}.lab-answers button.selected{border:2px solid #ec6c2b;background:#fff1e6}.lab-answers button.correct{border-color:#25874d;background:#e6faed;color:#145b30}.lab-answers button.wrong{border-color:#b93829;background:#fce7e2;color:#8b2b1d}.lab-feedback{padding:13px;margin:12px 0;border-radius:9px;line-height:1.55}.lab-feedback.good{background:#e5f7e9;color:#195a31}.lab-feedback.bad{background:#fff0db;color:#773b13}.lab-instrument{border-radius:17px;background:radial-gradient(ellipse,#344451,#14202a 72%);min-height:255px;display:grid;place-items:center;box-shadow:inset 0 0 20px #0006}.lab-instrument svg{filter:drop-shadow(0 0 7px currentColor)}.lab-signpost{position:relative;display:flex;flex-direction:column;align-items:center;background:linear-gradient(#c9e2f0 0 70%,#a7c39a 70%);padding:26px 20px 0;border-radius:16px;min-height:250px;overflow:hidden}.lab-road-sign{position:relative;z-index:1;width:90px;height:90px;display:grid;place-items:center;font-size:68px;font-weight:800;line-height:1;box-sizing:border-box}.lab-p{background:#075ca9;color:white;border:4px solid white;box-shadow:0 0 0 2px #075ca9;border-radius:5px}.lab-ban{background:#075ca9;border:12px solid #d4202f;border-radius:50%;overflow:hidden}.lab-ban:after,.lab-ban.cross:before{content:'';position:absolute;top:50%;left:-10%;width:120%;height:10px;transform:rotate(45deg);background:#d4202f}.lab-ban.cross:before{transform:rotate(-45deg)}.lab-plate{position:relative;z-index:1;background:#fff;border:3px solid #1e2d36;border-radius:4px;color:#121619;font-size:24px;padding:8px 14px;text-align:center;line-height:1.15;font-weight:bold;margin-top:8px}.lab-pole{width:7px;min-height:40px;flex:1;background:#627480}.lab-road{padding:24px;background:linear-gradient(90deg,#728f65 18%,#434b50 18%,#434b50 82%,#728f65 82%);color:white;border-radius:12px;min-height:240px;text-align:center;display:grid;place-items:center}.lab-road-line{height:80px;width:3px;border-left:3px dashed #fff}.lab-car{padding:13px 15px;border:2px solid #ffb078;background:#b84b22;border-radius:10px;color:#fff}.lab-panel label{display:block;font-weight:650;margin:0 0 16px}.lab-panel label b{float:right}.lab-panel input,.lab-panel select{width:100%;display:block;box-sizing:border-box;margin-top:8px}.lab-panel input[type=range]{accent-color:#e6672c}.lab-total{display:flex;flex-direction:column;margin-bottom:15px}.lab-total strong{font-size:clamp(32px,6vw,50px);color:#bf4b11}.lab-bar{display:flex;overflow:hidden;border-radius:6px;height:27px;background:#e8edf2}.lab-bar span:first-child,.lab-dot.react{background:#2988c6}.lab-bar span:last-child,.lab-dot.brake{background:#f07d29}.lab-dot{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:6px}.lab-note{font-size:.83rem;color:#596c7a;line-height:1.5}.lab-panel button.primary{margin-top:12px}.lab-form{display:grid;gap:4px}.lab-form label{margin-bottom:6px}.lab-form input,.lab-form select{min-height:38px;border:1px solid #c9d6df;border-radius:7px;padding:6px 9px;background:#f9fbfc;color:#172d39}\n@media(max-width:680px){.lab-case{grid-template-columns:1fr}.lab-instrument,.lab-signpost,.lab-road{min-height:180px}.lab-grid{grid-template-columns:1fr}.lab-top{align-items:flex-start}.lab-reader-link button{padding:12px}.lab-frame{padding:10px}}";document.head.append(style)};
+
+{const st=document.createElement('style');st.textContent='.scan-visual{border:1px solid #d5dfe6;background:#fff;border-radius:13px;padding:8px;overflow:hidden}.scan-legend{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap;font-weight:650;font-size:.86rem}.scan-legend span{display:inline-flex;align-items:center;gap:5px}.scan-legend i{width:12px;height:12px;border-radius:3px;background:#ec792f;display:inline-block}.scan-motion-btn{font-size:.86rem;padding:8px 11px;border:1px solid #e2a17d;border-radius:8px;color:#8f350f;background:#fff3e7}.scan-caption{color:#536673;font-size:.82rem;margin:8px 0 0;line-height:1.45}@media(min-width:850px){#driverLabs:has(.scan-visual) .lab-case{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}';document.head.append(st)};
